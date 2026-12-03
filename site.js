@@ -1,126 +1,174 @@
 
-const state = {
-  page: 0,
-  content: null,
-  openLetter: null
-};
+document.addEventListener("DOMContentLoaded", () => {
+  const pages = [...document.querySelectorAll(".page")];
+  const counter = document.getElementById("page-counter");
+  const progress = document.getElementById("progress-bar");
+  const previousPage = document.getElementById("previous-page");
+  const nextPage = document.getElementById("next-page");
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+  const lettersContainer = document.getElementById("letters-container");
+  const letterView = document.getElementById("letter-view");
+  const letterAuthor = document.getElementById("letter-author");
+  const letterMessage = document.getElementById("letter-message");
+  const letterPhoto = document.getElementById("letter-photo");
 
-async function loadContent() {
-  try {
-    const response = await fetch("content.json");
-    state.content = await response.json();
-  } catch (error) {
-    state.content = { site: {}, letters: [] };
+  let currentPage = 0;
+  let letters = [];
+  let currentLetter = 0;
+
+  function showPage(index) {
+    currentPage = Math.max(0, Math.min(index, pages.length - 1));
+
+    pages.forEach((page, i) => {
+      page.classList.toggle("active", i === currentPage);
+    });
+
+    if (counter) {
+      counter.textContent =
+        String(currentPage + 1).padStart(2, "0") +
+        " / " +
+        String(pages.length).padStart(2, "0");
+    }
+
+    if (progress) {
+      progress.style.width =
+        ((currentPage + 1) / pages.length) * 100 + "%";
+    }
+
+    if (previousPage) {
+      previousPage.disabled = currentPage === 0;
+    }
+
+    if (nextPage) {
+      nextPage.disabled = currentPage === pages.length - 1;
+    }
+
+    closeLetter();
   }
 
-  $$("[data-site]").forEach((element) => {
-    const key = element.dataset.site;
-    element.textContent = state.content.site?.[key] || "";
-  });
-
-  renderLetters();
-}
-
-function showPage(number) {
-  state.page = Math.max(0, Math.min(6, number));
-
-  $$(".page").forEach((page, index) => {
-    page.classList.toggle("active", index === state.page);
-  });
-
-  $("#pageCount").textContent =
-    String(state.page + 1).padStart(2, "0") + " — 07";
-
-  $("#prevPage").disabled = state.page === 0;
-  $("#nextPage").disabled = state.page === 6;
-}
-
-function renderLetters() {
-  const list = $("#letterList");
-  list.innerHTML = "";
-
-  (state.content.letters || []).forEach((letter, index) => {
-    const button = document.createElement("button");
-    button.className = "letter-choice";
-
-    const name = document.createElement("span");
-    name.textContent = letter.name || `Letter ${index + 1}`;
-
-    const label = document.createElement("span");
-    label.textContent = "OPEN ↗";
-
-    button.append(name, label);
-    button.addEventListener("click", () => openLetter(index));
-    list.appendChild(button);
-  });
-}
-
-function openLetter(index) {
-  const letter = state.content.letters[index];
-  if (!letter) return;
-
-  $("#letterList").classList.add("hidden");
-  $("#letterView").classList.remove("hidden");
-
-  $("#letterFrom").textContent =
-    "A LETTER FROM " + (letter.name || "A FRIEND").toUpperCase();
-
-  $("#letterMessage").textContent =
-    "Dear Biso,\n\n" + (letter.message || "") + "\n\n";
-
-  const photoBox = $("#senderPhoto");
-  photoBox.innerHTML = "";
-
-  if (letter.photo) {
-    const image = document.createElement("img");
-    image.src = letter.photo;
-    image.alt = "Photo from " + letter.name;
-    photoBox.appendChild(image);
-  } else {
-    const placeholder = document.createElement("span");
-    placeholder.textContent = "A LITTLE PHOTO TO KEEP";
-    photoBox.appendChild(placeholder);
+  function closeLetter() {
+    if (lettersContainer) lettersContainer.hidden = false;
+    if (letterView) letterView.hidden = true;
   }
 
-  state.openLetter = index;
-}
+  function openLetter(index) {
+    const letter = letters[index];
+    if (!letter) return;
 
-function closeLetter() {
-  $("#letterView").classList.add("hidden");
-  $("#letterList").classList.remove("hidden");
-  state.openLetter = null;
-}
+    currentLetter = index;
 
-$("#prevPage").addEventListener("click", () => showPage(state.page - 1));
-$("#nextPage").addEventListener("click", () => showPage(state.page + 1));
+    if (letterAuthor) {
+      letterAuthor.textContent = letter.name || "";
+    }
 
-$$("[data-next]").forEach((button) => {
-  button.addEventListener("click", () => showPage(state.page + 1));
+    if (letterMessage) {
+      letterMessage.textContent = letter.message || "";
+      letterMessage.style.whiteSpace = "pre-wrap";
+    }
+
+    if (letterPhoto) {
+      letterPhoto.replaceChildren();
+
+      if (letter.photo) {
+        const image = document.createElement("img");
+        image.src = letter.photo;
+        image.alt = "Photo from " + (letter.name || "a friend");
+        letterPhoto.appendChild(image);
+      }
+    }
+
+    if (lettersContainer) lettersContainer.hidden = true;
+    if (letterView) letterView.hidden = false;
+  }
+
+  function renderLetters() {
+    if (!lettersContainer) return;
+
+    lettersContainer.replaceChildren();
+
+    letters.forEach((letter, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "letter-choice";
+      button.textContent = letter.name || "A little letter";
+      button.addEventListener("click", () => openLetter(index));
+      lettersContainer.appendChild(button);
+    });
+  }
+
+  async function loadContent() {
+    try {
+      const response = await fetch("content.json");
+
+      if (!response.ok) {
+        throw new Error("Could not load content.json");
+      }
+
+      const content = await response.json();
+
+      if (content.site) {
+        document.querySelectorAll("[data-site]").forEach(element => {
+          const key = element.dataset.site;
+          if (content.site[key] !== undefined) {
+            element.textContent = content.site[key];
+          }
+        });
+      }
+
+      letters = Array.isArray(content.letters) ? content.letters : [];
+      renderLetters();
+    } catch (error) {
+      console.error(error);
+
+      if (lettersContainer) {
+        lettersContainer.textContent =
+          "Letters could not be loaded. Please refresh the page.";
+      }
+    }
+  }
+
+  document.querySelectorAll("[data-next]").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      showPage(currentPage + 1);
+    });
+  });
+
+  if (previousPage) {
+    previousPage.addEventListener("click", () => {
+      showPage(currentPage - 1);
+    });
+  }
+
+  if (nextPage) {
+    nextPage.addEventListener("click", () => {
+      showPage(currentPage + 1);
+    });
+  }
+
+  const backLetters = document.getElementById("back-to-letters");
+
+  if (backLetters) {
+    backLetters.addEventListener("click", closeLetter);
+  }
+
+  const previousLetter = document.getElementById("previous-letter");
+  const nextLetter = document.getElementById("next-letter");
+
+  if (previousLetter) {
+    previousLetter.addEventListener("click", () => {
+      if (currentLetter > 0) openLetter(currentLetter - 1);
+    });
+  }
+
+  if (nextLetter) {
+    nextLetter.addEventListener("click", () => {
+      if (currentLetter < letters.length - 1) {
+        openLetter(currentLetter + 1);
+      }
+    });
+  }
+
+  showPage(0);
+  loadContent();
 });
-
-$("#backLetters").addEventListener("click", closeLetter);
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowRight") showPage(state.page + 1);
-  if (event.key === "ArrowLeft") showPage(state.page - 1);
-});
-
-let touchX = 0;
-
-document.addEventListener("touchstart", (event) => {
-  touchX = event.changedTouches[0].screenX;
-}, { passive: true });
-
-document.addEventListener("touchend", (event) => {
-  const distance = event.changedTouches[0].screenX - touchX;
-
-  if (Math.abs(distance) > 65) {
-    showPage(state.page + (distance < 0 ? 1 : -1));
-  }
-}, { passive: true });
-
-loadContent();
-showPage(0);
