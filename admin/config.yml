@@ -1,0 +1,55 @@
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "en"
+
+collections:
+  - name: "birthday_site"
+    label: "Birthday Website"
+    files:
+      - name: "content"
+        label: "Website text and letters"
+        file: "content.json"
+        format: "json"
+        fields:
+          - label: "Site text"
+            name: "site"
+            widget: "object"
+            fields:
+              - {label: "Cover kicker", name: "cover_kicker", widget: "string"}
+              - {label: "Cover title", name: "cover_title", widget: "string"}
+              - {label: "Cover subtitle", name: "cover_subtitle", widget: "string"}
+              - {label: "Cover note", name: "cover_note", widget: "string"}
+              - {label: "Cover hint", name: "cover_hint", widget: "string"}
+              - {label: "Cover button", name: "cover_button", widget: "string"}
+              - {label: "Celebration title", name: "celebration_title", widget: "string"}
+              - {label: "Celebration note", name: "celebration_note", widget: "string"}
+              - {label: "Journal title", name: "journal_title", widget: "string"}
+              - {label: "Journal line one", name: "journal_line_one", widget: "string"}
+              - {label: "Journal line two", name: "journal_line_two", widget: "string"}
+              - {label: "Journal inset", name: "journal_inset", widget: "string"}
+              - {label: "Journal note", name: "journal_note", widget: "string"}
+              - {label: "Collage title", name: "collage_title", widget: "string"}
+              - {label: "Messages title", name: "messages_title", widget: "string"}
+              - {label: "Messages subtitle", name: "messages_subtitle", widget: "string"}
+              - {label: "Messages inset", name: "messages_inset", widget: "string"}
+              - {label: "Messages note", name: "messages_note", widget: "string"}
+              - {label: "Letters title", name: "letters_title", widget: "string"}
+              - {label: "Letters subtitle", name: "letters_subtitle", widget: "string"}
+              - {label: "Final title", name: "final_title", widget: "string"}
+              - {label: "Final subtitle", name: "final_subtitle", widget: "string"}
+              - {label: "Final message", name: "final_message", widget: "text"}
+              - {label: "Final greeting", name: "final_greeting", widget: "string"}
+              - {label: "Final wish", name: "final_wish", widget: "string"}
+          - label: "Birthday letters"
+            name: "letters"
+            widget: "list"
+            fields:
+              - {label: "Sender name", name: "name", widget: "string"}
+              - {label: "Message", name: "message", widget: "text"}
+              - {label: "Sender photo", name: "photo", widget: "image", required: false}
