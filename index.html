@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4D0E12">
+  <title>Happy Birthday, Biso ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="birthday-site">
+    <section class="page active" id="page-1">
+      <div class="cover-frame">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <p class="cover-date">DECEMBER · A SPECIAL DAY</p>
+        <h1>Happy Birthday,<br><em>Biso</em></h1>
+        <p class="cover-subtitle">A little world made with love, just for you.</p>
+        <button class="primary-button" data-next>OPEN YOUR GIFT <span>↗</span></button>
+        <span class="cover-decoration">𓍯</span>
+      </div>
+    </section>
+
+    <section class="page" id="page-2">
+      <div class="page-content celebration">
+        <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+        <h2>Make a wish,<br><em>birthday girl.</em></h2>
+        <div class="cake">🎂</div>
+        <p class="body-copy">May this new chapter bring you endless reasons to smile and memories worth keeping.</p>
+        <button class="primary-button" data-next>CONTINUE <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-3">
+      <div class="page-content journal">
+        <p class="eyebrow">A PAGE FROM OUR JOURNAL</p>
+        <h2>Little moments,<br><em>lasting memories.</em></h2>
+        <div class="journal-card">
+          <span class="journal-mark">𓂃 𓍯</span>
+          <p>Some people make ordinary days feel a little more special. This is a small collection of moments, words, and memories dedicated to you.</p>
+          <span class="journal-signature">with love, always ♡</span>
+        </div>
+        <button class="primary-button" data-next>TURN THE PAGE <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-4">
+      <div class="page-content collage-page">
+        <p class="eyebrow">A LITTLE SOMETHING YOU LOVE</p>
+        <h2>Your favorite<br><em>little universe.</em></h2>
+        <div class="collage-placeholder">
+          <span>WOOZI</span>
+          <span class="collage-heart">♡</span>
+          <span>SEONGHWA</span>
+          <p>OUR FAVORITES, FOREVER</p>
+        </div>
+        <button class="primary-button" data-next>CONTINUE <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-5">
+      <div class="page-content messages-intro">
+        <p class="eyebrow">WORDS FROM YOUR PEOPLE</p>
+        <h2>Eight little notes,<br><em>one big love.</em></h2>
+        <p class="body-copy">A few words from the people who are lucky to have you in their lives.</p>
+        <button class="primary-button" data-next>READ YOUR LETTERS <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-6">
+      <div class="page-content letters-page">
+        <p class="eyebrow">A COLLECTION OF LETTERS</p>
+        <h2>Made for <em>you.</em></h2>
+        <div id="letters-container"></div>
+        <div id="letter-view" hidden>
+          <button id="back-to-letters" class="text-button">← BACK TO LETTERS</button>
+          <p id="letter-author" class="eyebrow"></p>
+          <div id="letter-photo"></div>
+          <div id="letter-message" class="letter-paper"></div>
+          <div class="letter-navigation">
+            <button id="previous-letter" class="text-button">← PREVIOUS</button>
+            <button id="next-letter" class="text-button">NEXT →</button>
+          </div>
+        </div>
+        <button class="primary-button" data-next>ONE LAST THING <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-7">
+      <div class="page-content final-page">
+        <p class="eyebrow">AND FINALLY...</p>
+        <h2>To more life,<br><em>more laughter,</em><br>and more memories.</h2>
+        <p class="body-copy">Happy birthday, Biso. I hope this year is as lovely as the heart you carry. You deserve all the beautiful things waiting for you.</p>
+        <span class="final-decoration">𓍯 ♡ 𓂃</span>
+        <p class="final-signature">MADE WITH LOVE</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="page-counter">01 / 07</span>
+    <div class="page-progress"><span id="progress-bar"></span></div>
+    <button id="previous-page" class="text-button">← BACK</button>
+    <button id="next-page" class="text-button">NEXT →</button>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
