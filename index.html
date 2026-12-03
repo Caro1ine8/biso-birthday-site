@@ -15,81 +15,61 @@
 <body>
   <main class="website">
 
-    <!-- SLIDE 01: COVER -->
     <section class="page cover active" id="cover">
       <div class="page-frame">
         <header class="topline">
           <span>MADE WITH LOVE</span>
           <span>01 / THE BEGINNING</span>
         </header>
-
         <div class="cover-content">
           <p class="eyebrow">DECEMBER'S GIRL</p>
           <h1>MADE ESPECIALLY<br><em>FOR YOU.</em></h1>
           <p class="subtitle">To our December darling</p>
-
           <div class="cover-image">
-            <img
-              id="cover-image"
-              src="https://images.openai.com/static-rsc-4/JDbb5sfxzdK2b_vGxwCe43ahH92wkABm2NHMcfy3hu9DhglSHoqytPKCaX1bIzOZPQNppZszhWkfBklIohvFXOH4uVDu9akZJZ27jAciBTn5v8ysAfD-OtLxwVZJBqCOQj405KHOGhxfjJu8yFrs9F9jQOTvSHa80f-yc5hO276SIl0GGMhLrPRx6AWWGV6o?purpose=fullsize"
-              alt="Birthday cover"
-            >
+            <img id="cover-image" src="https://images.openai.com/static-rsc-4/JDbb5sfxzdK2b_vGxwCe43ahH92wkABm2NHMcfy3hu9DhglSHoqytPKCaX1bIzOZPQNppZszhWkfBklIohvFXOH4uVDu9akZJZ27jAciBTn5v8ysAfD-OtLxwVZJBqCOQj405KHOGhxfjJu8yFrs9F9jQOTvSHa80f-yc5hO276SIl0GGMhLrPRx6AWWGV6o?purpose=fullsize" alt="Birthday cover">
           </div>
-
           <p class="cover-note">Something special is waiting for you</p>
           <button class="text-link" data-next>YOUR LITTLE SURPRISE BEGINS HERE</button>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 02: CELEBRATION -->
     <section class="page celebration" id="celebration">
       <div class="page-frame">
         <header class="topline">
           <span>A DAY JUST FOR YOU</span>
           <span>02 / THE CELEBRATION</span>
         </header>
-
         <div class="celebration-content">
           <p class="eyebrow">LET THE CELEBRATION BEGIN</p>
           <h2>Today belongs to you</h2>
-
           <figure class="cake-image">
-            <img
-              id="cake-image"
-              src="https://images.openai.com/static-rsc-4/geoD-8pXeHQTTH89UFHN1vAYDlVQ5V6qp3DivxY3D-TDnicM49Xeit1IYb9QCij7dhesg5POUC1PJxByrpxzvcDuhfDpG9NlU5jHJ_MXOYYu9D9w5Gan8Gt0Pr_cFaS9LINOQO4oN5WVmklRTh9o5UyParVZ8Nhmq8ttMHcwLMwC66i3OOVCkLuGNSKV9MfP?purpose=fullsize"
-              alt="Birthday cake"
-            >
+            <img id="cake-image" src="https://images.openai.com/static-rsc-4/geoD-8pXeHQTTH89UFHN1vAYDlVQ5V6qp3DivxY3D-TDnicM49Xeit1IYb9QCij7dhesg5POUC1PJxByrpxzvcDuhfDpG9NlU5jHJ_MXOYYu9D9w5Gan8Gt0Pr_cFaS9LINOQO4oN5WVmklRTh9o5UyParVZ8Nhmq8ttMHcwLMwC66i3OOVCkLuGNSKV9MfP?purpose=fullsize" alt="Birthday cake">
           </figure>
-
           <p class="celebration-wish">Wishing you the loveliest birthday</p>
           <p class="eyebrow">LET'S CELEBRATE</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 03: THE LITTLE JOURNAL -->
     <section class="page journal" id="journal">
       <div class="page-frame">
         <header class="topline">
           <span>03 / SOMETHING SPECIAL</span>
           <span>THE LITTLE JOURNAL</span>
         </header>
-
         <div class="journal-content">
           <h2>YOUR FAVORITE<br><em>LITTLE CORNER</em></h2>
-
           <div class="journal-feature">
             <p class="journal-feature-top">SOMETHING WORTH THE TURN</p>
             <p class="journal-feature-main">A LITTLE SURPRISE<br>IS WAITING</p>
           </div>
-
           <button class="text-link" data-next>TURN THE PAGE</button>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 04: THE FAVORITES COLLAGE JOURNAL -->
+    <!-- SLIDE 04: THE FOUR-PAGE JOURNAL -->
     <section class="page collage" id="collage">
       <div class="page-frame">
         <header class="topline">
@@ -102,12 +82,8 @@
           <h2>TWO OF YOUR FAVORITE WORLDS</h2>
 
           <div class="collage-book" id="collage-book">
-            <button
-              type="button"
-              class="collage-book-cover"
-              id="collage-book-open"
-              aria-label="Open the collage journal"
-            >
+
+            <button type="button" class="collage-book-cover" id="collage-book-open" aria-label="Open the collage journal">
               <span class="book-cover-decoration" aria-hidden="true">✿</span>
               <span class="book-cover-title">A LITTLE JOURNAL</span>
               <span class="book-cover-hint">OPEN THE JOURNAL</span>
@@ -115,48 +91,50 @@
 
             <div class="collage-book-pages" id="collage-book-pages" hidden>
 
-              <div class="collage-page collage-page-one" id="collage-page-one">
-                <div class="collage-photo-slot">
-                  <img id="collage-photo-one" alt="First collage photo" hidden>
-                  <span class="photo-placeholder">YOUR FIRST PHOTO GOES HERE</span>
+              <!-- SPREAD ONE: CARO'S PHOTO ACROSS TWO PAGES -->
+              <div class="collage-spread" id="collage-spread-one">
+                <div class="collage-page-side left-page" aria-hidden="true"></div>
+                <div class="collage-page-side right-page" aria-hidden="true"></div>
+
+                <div class="collage-spread-content">
+                  <div class="collage-photo-slot">
+                    <img id="collage-photo-one" alt="Caro's photo" hidden>
+                    <span class="photo-placeholder">YOUR FIRST PHOTO GOES HERE</span>
+                  </div>
+
+                  <a class="download-photo"
+                     data-download-for="collage-photo-one"
+                     download="Biso-photo-1.jpg"
+                     hidden>DOWNLOAD PHOTO ↓</a>
+
+                  <p class="collage-credit">MADE BY CARO</p>
                 </div>
-
-                <a
-                  class="download-photo"
-                  data-download-for="collage-photo-one"
-                  download="Biso-photo-1.jpg"
-                  hidden
-                >DOWNLOAD PHOTO ↓</a>
-
-                <p class="collage-credit">MADE BY CARO</p>
               </div>
 
-              <div class="collage-page collage-page-two" id="collage-page-two" hidden>
-                <div class="collage-photo-slot">
-                  <img id="collage-photo-two" alt="Second collage photo" hidden>
-                  <span class="photo-placeholder">YOUR SECOND PHOTO GOES HERE</span>
+              <!-- SPREAD TWO: RUQAYAH'S PHOTO ACROSS TWO PAGES -->
+              <div class="collage-spread" id="collage-spread-two" hidden>
+                <div class="collage-page-side left-page" aria-hidden="true"></div>
+                <div class="collage-page-side right-page" aria-hidden="true"></div>
+
+                <div class="collage-spread-content">
+                  <div class="collage-photo-slot">
+                    <img id="collage-photo-two" alt="Ruqayah's photo" hidden>
+                    <span class="photo-placeholder">YOUR SECOND PHOTO GOES HERE</span>
+                  </div>
+
+                  <a class="download-photo"
+                     data-download-for="collage-photo-two"
+                     download="Biso-photo-2.jpg"
+                     hidden>DOWNLOAD PHOTO ↓</a>
+
+                  <p class="collage-credit">MADE BY RUQAYAH</p>
                 </div>
-
-                <a
-                  class="download-photo"
-                  data-download-for="collage-photo-two"
-                  download="Biso-photo-2.jpg"
-                  hidden
-                >DOWNLOAD PHOTO ↓</a>
-
-                <p class="collage-credit">MADE BY RUQAYAH</p>
               </div>
 
               <div class="collage-book-controls">
-                <button type="button" id="collage-page-previous" class="text-link" hidden>
-                  PREVIOUS PAGE
-                </button>
-                <button type="button" id="collage-page-next" class="text-link">
-                  TURN THE PAGE
-                </button>
-                <button type="button" id="collage-book-close" class="text-link">
-                  CLOSE JOURNAL
-                </button>
+                <button type="button" id="collage-page-previous" class="text-link" hidden>← PREVIOUS</button>
+                <button type="button" id="collage-page-next" class="text-link">NEXT SPREAD →</button>
+                <button type="button" id="collage-book-close" class="text-link">CLOSE JOURNAL</button>
               </div>
             </div>
           </div>
@@ -166,73 +144,53 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: BIRTHDAY MESSAGES -->
     <section class="page messages-intro" id="messages">
       <div class="page-frame">
         <header class="topline">
           <span>05 / THE BIRTHDAY MESSAGES</span>
           <span>MADE WITH LOVE</span>
         </header>
-
         <div class="messages-content">
           <p class="eyebrow">EVERY WORD HOLDS A LITTLE LOVE</p>
           <h2>A PAGE FULL OF<br><em>HEARTFELT WISHES</em></h2>
-
-          <p class="messages-description">
-            A few heartfelt messages from the people lucky to know you
-          </p>
-
+          <p class="messages-description">A few heartfelt messages from the people lucky to know you</p>
           <div class="messages-divider"></div>
-
-          <div class="messages-envelope" aria-hidden="true">
-            <span class="envelope-heart">♡</span>
-          </div>
-
+          <div class="messages-envelope" aria-hidden="true"><span class="envelope-heart">♡</span></div>
           <p class="messages-label">LETTERS FROM YOUR FAVORITE PEOPLE</p>
           <p class="messages-small">THEIR WORDS ARE WAITING FOR YOU</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 06: LETTER ENVELOPES -->
     <section class="page letters-page" id="letters">
       <div class="page-frame">
         <header class="topline">
           <span>MADE WITH LOVE</span>
           <span>06 / THE LETTERS</span>
         </header>
-
         <div class="letters-heading">
           <p class="eyebrow">A LITTLE SOMETHING TO KEEP</p>
           <h2>LETTERS, JUST FOR YOU</h2>
           <p>Every envelope holds a message written with love</p>
         </div>
-
         <div class="envelope-area">
           <p class="eyebrow">SEALED WITH LOVE</p>
-          <div id="letters-container" class="envelopes">
-            <!-- Envelopes are added from content.json -->
-          </div>
+          <div id="letters-container" class="envelopes"></div>
           <p class="envelope-instruction">OPEN YOUR LETTERS</p>
           <p class="envelope-small">A LITTLE MESSAGE IS WAITING INSIDE</p>
         </div>
-
         <div id="letter-view" class="letter-view" hidden>
           <p class="eyebrow">MADE WITH LOVE</p>
           <p class="letter-section">06 / THE LETTERS</p>
           <h2>LETTERS, JUST FOR YOU</h2>
-
           <div class="open-letter">
             <p class="letter-kicker">A sealed letter</p>
             <p class="letter-from">From: <span id="letter-author"></span></p>
-
             <div id="letter-photo" class="letter-photo">
               <span class="photo-placeholder">YOUR PHOTO GOES HERE</span>
             </div>
-
             <p id="letter-message" class="letter-message"></p>
           </div>
-
           <div class="letter-controls">
             <button id="back-to-letters" class="text-link">BACK TO ENVELOPES</button>
             <button id="previous-letter" class="text-link">← PREVIOUS</button>
@@ -242,26 +200,21 @@
       </div>
     </section>
 
-    <!-- SLIDE 07: FINAL PAGE -->
     <section class="page final-page" id="final">
       <div class="page-frame">
         <header class="topline">
           <span>MADE WITH LOVE</span>
           <span>07 / THE FINAL PAGE</span>
         </header>
-
         <div class="final-content">
           <p class="eyebrow">AND BEFORE YOU GO...</p>
           <h2>THIS LITTLE WORLD</h2>
           <p class="final-script">Was made for you.</p>
-
           <p class="final-message">
             Every little detail, every word, and every memory was put together
             to make your day a little more special.
           </p>
-
           <div class="final-flower" aria-hidden="true">✿</div>
-
           <h3>HAPPY BIRTHDAY, BISO</h3>
           <p class="final-wish">May life always be gentle with you.</p>
           <p class="final-signature">MADE WITH LOVE, ALWAYS ♡</p>
@@ -269,7 +222,6 @@
       </div>
     </section>
 
-    <!-- SITE NAVIGATION -->
     <nav class="site-navigation" aria-label="Page navigation">
       <button id="previous-page" aria-label="Previous page">←</button>
       <span id="page-counter">01 / 07</span>
@@ -279,7 +231,6 @@
     <div class="progress-track">
       <div id="progress-bar"></div>
     </div>
-
   </main>
 
   <script src="site.js"></script>
