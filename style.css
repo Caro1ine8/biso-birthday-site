@@ -403,10 +403,11 @@ p {
 }
 
 .collage-photo-slot {
-  width: min(100%, 760px);
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 10;
   height: auto;
-  max-height: 430px;
+  max-height: none;
   background:
     linear-gradient(135deg, rgba(165, 188, 214, 0.22), transparent),
     #E7DDC8;
@@ -445,6 +446,30 @@ p {
   font-size: 19px;
   color: var(--burgundy);
   margin: 13px 0 0;
+}
+
+.download-photo {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--blue-line);
+  color: var(--burgundy);
+  background: transparent;
+  font-size: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.download-photo:hover {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.download-photo[hidden] {
+  display: none !important;
 }
 
 .collage-book-controls {
@@ -705,6 +730,8 @@ p {
   color: var(--espresso);
 }
 
+/* LETTER CONTROLS */
+
 .letter-controls {
   display: flex;
   justify-content: center;
@@ -771,7 +798,7 @@ p {
   color: var(--burgundy);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   margin-top: 14px;
 }
 
@@ -927,7 +954,7 @@ p {
 
   .collage-photo-slot {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     height: auto;
     max-height: none;
     border-width: 5px;
@@ -936,6 +963,12 @@ p {
   .collage-credit {
     font-size: 17px;
     margin-top: 10px;
+  }
+
+  .download-photo {
+    margin-top: 10px;
+    padding: 9px 13px;
+    font-size: 7px;
   }
 
   .collage-book-controls {
@@ -1007,30 +1040,5 @@ p {
 
   .collage-book-controls .text-link {
     font-size: 6px;
-  }
-}
-
-/* WIDE LANDSCAPE JOURNAL PHOTOS */
-
-.collage-photo-slot {
-  width: 100%;
-  max-width: none;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  max-height: none;
-  overflow: hidden;
-}
-
-.collage-photo-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-@media (max-width: 650px) {
-  .collage-photo-slot {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
   }
 }
