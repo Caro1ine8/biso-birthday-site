@@ -206,11 +206,18 @@ document.addEventListener("DOMContentLoaded", () => {
     setHidden(collageBookOpen, true);
     setHidden(collageBookPages, false);
 
+    if (collageBookPages) {
+      collageBookPages.classList.add("is-open");
+    }
+
     setHidden(collagePageOne, false);
     setHidden(collagePageTwo, true);
 
     setHidden(collagePagePrevious, true);
     setHidden(collagePageNext, false);
+
+    prepareCollageImage(collagePhotoOne);
+    prepareCollageImage(collagePhotoTwo);
   }
 
   function showCollageSecondPage() {
@@ -233,6 +240,10 @@ document.addEventListener("DOMContentLoaded", () => {
     setHidden(collageBookPages, true);
     setHidden(collageBookOpen, false);
 
+    if (collageBookPages) {
+      collageBookPages.classList.remove("is-open");
+    }
+
     showCollageFirstPage();
   }
 
@@ -252,6 +263,38 @@ document.addEventListener("DOMContentLoaded", () => {
     collageBookClose.addEventListener("click", closeCollageBook);
   }
 
+  // Connect each download button to its photo
+  function prepareDownloadButton(image) {
+    if (!image) return;
+
+    const downloadButton = document.querySelector(
+      `[data-download-for="${image.id}"]`
+    );
+
+    if (!downloadButton) return;
+
+    function updateDownloadButton() {
+      const source = image.getAttribute("src");
+
+      if (source && source.trim() && !image.hidden) {
+        downloadButton.href = image.src;
+        setHidden(downloadButton, false);
+      } else {
+        downloadButton.removeAttribute("href");
+        setHidden(downloadButton, true);
+      }
+    }
+
+    image.addEventListener("load", updateDownloadButton);
+
+    image.addEventListener("error", () => {
+      downloadButton.removeAttribute("href");
+      setHidden(downloadButton, true);
+    });
+
+    updateDownloadButton();
+  }
+
   // Show collage images when an image path has been added in the HTML
   function prepareCollageImage(image) {
     if (!image) return;
@@ -269,11 +312,33 @@ document.addEventListener("DOMContentLoaded", () => {
         placeholder.hidden = true;
       }
 
+      prepareDownloadButton(image);
+
+      if (image.complete && image.naturalWidth > 0) {
+        const downloadButton = document.querySelector(
+          `[data-download-for="${image.id}"]`
+        );
+
+        if (downloadButton) {
+          downloadButton.href = image.src;
+          setHidden(downloadButton, false);
+        }
+      }
+
       image.addEventListener("error", () => {
         image.hidden = true;
 
         if (placeholder) {
           placeholder.hidden = false;
+        }
+
+        const downloadButton = document.querySelector(
+          `[data-download-for="${image.id}"]`
+        );
+
+        if (downloadButton) {
+          downloadButton.removeAttribute("href");
+          setHidden(downloadButton, true);
         }
       });
     } else {
@@ -281,6 +346,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (placeholder) {
         placeholder.hidden = false;
+      }
+
+      const downloadButton = document.querySelector(
+        `[data-download-for="${image.id}"]`
+      );
+
+      if (downloadButton) {
+        downloadButton.removeAttribute("href");
+        setHidden(downloadButton, true);
       }
     }
   }
