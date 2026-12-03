@@ -1009,3 +1009,59 @@ p {
     font-size: 6px;
   }
 }
+
+/* EXTRA LARGE JOURNAL PHOTOS */
+
+.collage-book {
+  width: min(98%, 1100px);
+  min-height: 650px;
+}
+
+.collage-book-pages {
+  width: 100%;
+  min-height: 610px;
+  padding: 14px;
+}
+
+.collage-page {
+  width: 100%;
+  min-height: 570px;
+  padding: 12px;
+}
+
+.collage-photo-slot {
+  width: 100%;
+  max-width: none;
+  height: clamp(350px, 48vw, 560px);
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.collage-photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 650px) {
+  .collage-book {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .collage-book-pages {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .collage-page {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .collage-photo-slot {
+    width: 100%;
+    height: 270px;
+    max-height: none;
+  }
+}
