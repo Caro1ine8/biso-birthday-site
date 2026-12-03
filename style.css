@@ -297,7 +297,7 @@ p {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 25px 0 35px;
+  padding: 20px 0 30px;
 }
 
 .collage-content > .eyebrow {
@@ -308,12 +308,12 @@ p {
 
 .collage-content h2 {
   font-size: clamp(30px, 4vw, 48px);
-  margin: 5px 0 20px;
+  margin: 5px 0 22px;
 }
 
 .collage-book {
-  width: min(88%, 650px);
-  min-height: 300px;
+  width: min(96%, 850px);
+  min-height: 430px;
   position: relative;
   perspective: 1400px;
   display: flex;
@@ -322,8 +322,8 @@ p {
 }
 
 .collage-book-cover {
-  width: min(100%, 470px);
-  min-height: 285px;
+  width: min(100%, 650px);
+  min-height: 380px;
   border: 1px solid #76534C;
   background:
     linear-gradient(135deg, rgba(165, 188, 214, 0.18), transparent 45%),
@@ -358,12 +358,12 @@ p {
 
 .book-cover-decoration {
   color: var(--dusty-blue);
-  font-size: 42px;
+  font-size: 48px;
 }
 
 .book-cover-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(28px, 4vw, 46px);
   letter-spacing: 2px;
 }
 
@@ -375,8 +375,9 @@ p {
 
 .collage-book-pages {
   width: 100%;
+  min-height: 390px;
   position: relative;
-  padding: 15px;
+  padding: 22px;
   background: #E8DFC9;
   border: 1px solid rgba(77, 14, 18, 0.4);
   box-shadow: 10px 10px 0 rgba(165, 188, 214, 0.4);
@@ -390,8 +391,8 @@ p {
 
 .collage-page {
   width: 100%;
-  min-height: 255px;
-  padding: 14px;
+  min-height: 340px;
+  padding: 18px;
   background: var(--paper);
   border: 1px solid rgba(77, 14, 18, 0.22);
   display: flex;
@@ -402,8 +403,10 @@ p {
 }
 
 .collage-photo-slot {
-  width: min(100%, 480px);
-  height: 220px;
+  width: min(100%, 760px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 430px;
   background:
     linear-gradient(135deg, rgba(165, 188, 214, 0.22), transparent),
     #E7DDC8;
@@ -419,8 +422,9 @@ p {
 .collage-photo-slot img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  background: #E7DDC8;
 }
 
 .collage-photo-slot img[hidden] {
@@ -438,9 +442,9 @@ p {
 .collage-credit {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 17px;
+  font-size: 19px;
   color: var(--burgundy);
-  margin: 10px 0 0;
+  margin: 13px 0 0;
 }
 
 .collage-book-controls {
@@ -449,7 +453,7 @@ p {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 10px;
+  padding-top: 15px;
 }
 
 .collage-book-controls .text-link {
@@ -460,7 +464,7 @@ p {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 19px;
-  margin: 20px 0 5px;
+  margin: 18px 0 5px;
   color: var(--cocoa);
 }
 
@@ -893,34 +897,50 @@ p {
     width: 90%;
   }
 
+  .collage-content {
+    padding: 15px 0 25px;
+  }
+
   .collage-content h2 {
     font-size: clamp(26px, 7vw, 38px);
+    margin-bottom: 18px;
   }
 
   .collage-book {
     width: 100%;
-    min-height: 245px;
+    min-height: 0;
   }
 
   .collage-book-cover {
-    min-height: 235px;
+    min-height: 270px;
   }
 
   .collage-book-pages {
-    padding: 9px;
+    padding: 10px;
+    min-height: 0;
   }
 
   .collage-page {
-    min-height: 215px;
-    padding: 9px;
+    min-height: 0;
+    padding: 10px;
   }
 
   .collage-photo-slot {
-    height: 175px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: none;
+    border-width: 5px;
+  }
+
+  .collage-credit {
+    font-size: 17px;
+    margin-top: 10px;
   }
 
   .collage-book-controls {
     gap: 3px;
+    padding-top: 10px;
   }
 
   .collage-book-controls .text-link {
@@ -931,6 +951,7 @@ p {
 
   .collage-caption {
     font-size: 17px;
+    margin-top: 15px;
   }
 
   .envelopes {
