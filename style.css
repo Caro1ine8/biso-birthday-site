@@ -40,7 +40,7 @@ button {
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .page {
@@ -373,41 +373,71 @@ p {
   color: var(--ivory);
 }
 
+/* JOURNAL OPENING */
+
 .collage-book-pages {
-  width: 100%;
-  min-height: 390px;
-  position: relative;
-  padding: 22px;
-  background: #E8DFC9;
-  border: 1px solid rgba(77, 14, 18, 0.4);
-  box-shadow: 10px 10px 0 rgba(165, 188, 214, 0.4);
-  animation: bookOpen 0.65s ease both;
+  display: none;
 }
 
 .collage-book-pages[hidden],
-.collage-page[hidden] {
+.collage-spread[hidden] {
   display: none !important;
 }
 
-.collage-page {
+/* Two-page spread */
+
+.collage-spread {
   width: 100%;
-  min-height: 340px;
-  padding: 18px;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  background: #E8DFC9;
+  border: 1px solid rgba(77, 14, 18, 0.35);
+  box-shadow: 0 8px 25px rgba(35, 24, 21, 0.12);
+}
+
+.collage-page-side {
+  min-width: 0;
+  min-height: 0;
   background: var(--paper);
-  border: 1px solid rgba(77, 14, 18, 0.22);
+  border: 1px solid rgba(77, 14, 18, 0.13);
+}
+
+.collage-page-side.left-page {
+  border-right: 0;
+  background:
+    linear-gradient(90deg, #F7F1E3 0%, #F3EBDD 95%, #E5DAC6 100%);
+}
+
+.collage-page-side.right-page {
+  border-left: 0;
+  background:
+    linear-gradient(90deg, #E5DAC6 0%, #F3EBDD 5%, #F7F1E3 100%);
+}
+
+/* Photo stretches across both pages */
+
+.collage-spread-content {
+  position: absolute;
+  inset: clamp(12px, 2.2vw, 28px);
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: pageReveal 0.45s ease both;
+  min-width: 0;
+  min-height: 0;
 }
 
 .collage-photo-slot {
   width: 100%;
+  flex: 1;
+  min-height: 0;
   max-width: none;
-  aspect-ratio: 16 / 10;
-  height: auto;
-  max-height: none;
+  aspect-ratio: auto;
   background:
     linear-gradient(135deg, rgba(165, 188, 214, 0.22), transparent),
     #E7DDC8;
@@ -446,6 +476,7 @@ p {
   font-size: 19px;
   color: var(--burgundy);
   margin: 13px 0 0;
+  flex-shrink: 0;
 }
 
 .download-photo {
@@ -461,6 +492,7 @@ p {
   letter-spacing: 2px;
   text-decoration: none;
   transition: background 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
 }
 
 .download-photo:hover {
@@ -479,6 +511,7 @@ p {
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 15px;
+  flex-shrink: 0;
 }
 
 .collage-book-controls .text-link {
@@ -491,6 +524,80 @@ p {
   font-size: 19px;
   margin: 18px 0 5px;
   color: var(--cocoa);
+}
+
+/* OPEN BOOK OVERLAY */
+
+.collage-book-pages.is-open {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 1100px);
+  height: min(76vh, 700px);
+  min-height: 0;
+  padding: clamp(12px, 2vw, 24px);
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      #E8DFC9 0%,
+      #F3EBDD 49.5%,
+      #D8CBB4 50%,
+      #F3EBDD 50.5%,
+      #E8DFC9 100%
+    );
+  border: 1px solid rgba(77, 14, 18, 0.5);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  animation: bookOpen 0.65s ease both;
+}
+
+.collage-book-pages.is-open .collage-spread {
+  min-height: 0;
+}
+
+.collage-book-pages.is-open .collage-spread-content {
+  inset: clamp(10px, 2vw, 22px);
+}
+
+.collage-book-pages.is-open .collage-photo-slot {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  border-width: 8px;
+}
+
+.collage-book-pages.is-open .collage-photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.collage-book-pages.is-open .collage-credit {
+  font-size: 23px;
+  margin-top: 12px;
+}
+
+.collage-book-pages.is-open .download-photo {
+  margin-top: 10px;
+  padding: 11px 20px;
+  font-size: 9px;
+}
+
+.collage-book-pages.is-open .collage-book-controls {
+  padding: 0;
+  gap: 15px;
+}
+
+.collage-book-pages.is-open .collage-book-controls .text-link {
+  font-size: 9px;
+  padding: 10px;
 }
 
 /* BIRTHDAY MESSAGES INTRO */
@@ -875,11 +982,11 @@ p {
 @keyframes bookOpen {
   from {
     opacity: 0;
-    transform: rotateY(-12deg) scale(0.96);
+    transform: translate(-50%, -48%) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: rotateY(0) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -942,32 +1049,22 @@ p {
     min-height: 270px;
   }
 
-  .collage-book-pages {
-    padding: 10px;
-    min-height: 0;
-  }
-
-  .collage-page {
-    min-height: 0;
-    padding: 10px;
+  .collage-spread-content {
+    inset: 8px;
   }
 
   .collage-photo-slot {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    max-height: none;
     border-width: 5px;
   }
 
   .collage-credit {
     font-size: 17px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .download-photo {
-    margin-top: 10px;
-    padding: 9px 13px;
+    margin-top: 8px;
+    padding: 8px 12px;
     font-size: 7px;
   }
 
@@ -985,6 +1082,46 @@ p {
   .collage-caption {
     font-size: 17px;
     margin-top: 15px;
+  }
+
+  /* Open journal on mobile */
+
+  .collage-book-pages.is-open {
+    width: 96vw;
+    height: min(68svh, 560px);
+    max-height: calc(100svh - 90px);
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .collage-book-pages.is-open .collage-spread-content {
+    inset: 7px;
+  }
+
+  .collage-book-pages.is-open .collage-photo-slot {
+    border-width: 5px;
+  }
+
+  .collage-book-pages.is-open .collage-credit {
+    font-size: 18px;
+    margin-top: 7px;
+  }
+
+  .collage-book-pages.is-open .download-photo {
+    margin-top: 7px;
+    padding: 8px 12px;
+    font-size: 7px;
+  }
+
+  .collage-book-pages.is-open .collage-book-controls {
+    gap: 2px;
+    padding-top: 0;
+  }
+
+  .collage-book-pages.is-open .collage-book-controls .text-link {
+    font-size: 7px;
+    letter-spacing: 1px;
+    padding: 7px 4px;
   }
 
   .envelopes {
@@ -1041,135 +1178,13 @@ p {
   .collage-book-controls .text-link {
     font-size: 6px;
   }
-}
 
-
-/* FULL-SCREEN OPEN JOURNAL */
-
-.collage-book-pages.is-open {
-  position: fixed;
-  inset: 3vh 3vw;
-  z-index: 50;
-  width: auto;
-  height: 94vh;
-  min-height: 0;
-  padding: clamp(14px, 2vw, 30px);
-  overflow-y: auto;
-  background:
-    linear-gradient(
-      90deg,
-      #E8DFC9 0%,
-      #F3EBDD 49.5%,
-      #D8CBB4 50%,
-      #F3EBDD 50.5%,
-      #E8DFC9 100%
-    );
-  border: 1px solid rgba(77, 14, 18, 0.5);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  animation: bookOpen 0.65s ease both;
-}
-
-.collage-content:has(.collage-book-pages.is-open) > .eyebrow,
-.collage-content:has(.collage-book-pages.is-open) > h2 {
-  display: none;
-}
-
-.collage-book-pages.is-open .collage-page {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  padding: clamp(12px, 2vw, 28px);
-  background: var(--paper);
-  border: 1px solid rgba(77, 14, 18, 0.25);
-  box-shadow: 0 4px 18px rgba(35, 24, 21, 0.08);
-}
-
-.collage-book-pages.is-open .collage-photo-slot {
-  width: 100%;
-  max-width: none;
-  flex: 1;
-  min-height: 0;
-  max-height: 68vh;
-  aspect-ratio: 16 / 10;
-  border-width: 8px;
-}
-
-.collage-book-pages.is-open .collage-photo-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.collage-book-pages.is-open .collage-credit {
-  font-size: 23px;
-  margin-top: 14px;
-}
-
-.collage-book-pages.is-open .download-photo {
-  margin-top: 12px;
-  padding: 12px 22px;
-  font-size: 9px;
-}
-
-.collage-book-pages.is-open .collage-book-controls {
-  flex-shrink: 0;
-  padding: 14px 0 0;
-  gap: 15px;
-}
-
-.collage-book-pages.is-open .collage-book-controls .text-link {
-  font-size: 9px;
-  padding: 10px;
-}
-
-/* OPEN JOURNAL ON MOBILE */
-
-@media (max-width: 650px) {
   .collage-book-pages.is-open {
-    inset: 8px;
-    width: auto;
-    height: calc(100svh - 16px);
-    min-height: 0;
-    padding: 10px;
-    overflow-y: auto;
-  }
-
-  .collage-book-pages.is-open .collage-page {
-    padding: 10px;
-  }
-
-  .collage-book-pages.is-open .collage-photo-slot {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    max-height: 65svh;
-    aspect-ratio: 16 / 10;
-    border-width: 5px;
-  }
-
-  .collage-book-pages.is-open .collage-credit {
-    font-size: 19px;
-    margin-top: 10px;
-  }
-
-  .collage-book-pages.is-open .download-photo {
-    margin-top: 8px;
-    padding: 10px 15px;
-    font-size: 8px;
-  }
-
-  .collage-book-pages.is-open .collage-book-controls {
-    gap: 3px;
-    padding-top: 8px;
+    height: min(64svh, 480px);
   }
 
   .collage-book-pages.is-open .collage-book-controls .text-link {
-    font-size: 7px;
-    letter-spacing: 1px;
-    padding: 8px 5px;
+    font-size: 6px;
+    padding: 6px 3px;
   }
 }
-
