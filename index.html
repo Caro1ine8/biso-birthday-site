@@ -30,13 +30,14 @@
 
           <div class="cover-image">
             <img
+              id="cover-image"
               src="https://images.openai.com/static-rsc-4/JDbb5sfxzdK2b_vGxwCe43ahH92wkABm2NHMcfy3hu9DhglSHoqytPKCaX1bIzOZPQNppZszhWkfBklIohvFXOH4uVDu9akZJZ27jAciBTn5v8ysAfD-OtLxwVZJBqCOQj405KHOGhxfjJu8yFrs9F9jQOTvSHa80f-yc5hO276SIl0GGMhLrPRx6AWWGV6o?purpose=fullsize"
               alt="Birthday cover"
             >
           </div>
 
           <p class="cover-note">Something special is waiting for you</p>
-          <button class="text-link" data-next>YOUR LITTLE SURPRISE BEGINS HERE ↗</button>
+          <button class="text-link" data-next>YOUR LITTLE SURPRISE BEGINS HERE</button>
         </div>
       </div>
     </section>
@@ -55,17 +56,15 @@
 
           <figure class="cake-image">
             <img
+              id="cake-image"
               src="https://images.openai.com/static-rsc-4/geoD-8pXeHQTTH89UFHN1vAYDlVQ5V6qp3DivxY3D-TDnicM49Xeit1IYb9QCij7dhesg5POUC1PJxByrpxzvcDuhfDpG9NlU5jHJ_MXOYYu9D9w5Gan8Gt0Pr_cFaS9LINOQO4oN5WVmklRTh9o5UyParVZ8Nhmq8ttMHcwLMwC66i3OOVCkLuGNSKV9MfP?purpose=fullsize"
-              alt="Blush Bows Vintage Cake"
+              alt="Birthday cake"
             >
-            <figcaption>Blush Bows Vintage Cake – Copper and Cocoa</figcaption>
           </figure>
 
           <p class="celebration-wish">Wishing you the loveliest birthday</p>
           <p class="eyebrow">LET'S CELEBRATE</p>
         </div>
-
-        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
@@ -78,7 +77,6 @@
         </header>
 
         <div class="journal-content">
-          <p class="journal-number">NO. 003</p>
           <h2>YOUR FAVORITE<br><em>LITTLE CORNER</em></h2>
 
           <div class="journal-feature">
@@ -86,12 +84,12 @@
             <p class="journal-feature-main">A LITTLE SURPRISE<br>IS WAITING</p>
           </div>
 
-          <button class="text-link" data-next>TURN THE PAGE ↗</button>
+          <button class="text-link" data-next>TURN THE PAGE</button>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 04: COLLAGE - TEXT IS A DRAFT -->
+    <!-- SLIDE 04: THE FAVORITES COLLAGE JOURNAL -->
     <section class="page collage" id="collage">
       <div class="page-frame">
         <header class="topline">
@@ -102,20 +100,52 @@
         <div class="collage-content">
           <p class="eyebrow">A LITTLE SPACE FOR YOUR FAVORITES</p>
           <h2>TWO OF YOUR FAVORITE WORLDS</h2>
-          <p class="collage-subtitle">YOUR WOOZI &amp; SEONGHWA COLLAGE</p>
 
-          <div class="collage-photo">
-            <span>HORIZONTAL PHOTO GOES HERE</span>
-            <!-- Add your horizontal collage image here later -->
+          <div class="collage-book" id="collage-book">
+            <button
+              type="button"
+              class="collage-book-cover"
+              id="collage-book-open"
+              aria-label="Open the collage journal"
+            >
+              <span class="book-cover-decoration" aria-hidden="true">✿</span>
+              <span class="book-cover-title">A LITTLE JOURNAL</span>
+              <span class="book-cover-hint">OPEN THE JOURNAL</span>
+            </button>
+
+            <div class="collage-book-pages" id="collage-book-pages" hidden>
+              <div class="collage-page collage-page-one" id="collage-page-one">
+                <div class="collage-photo-slot">
+                  <img id="collage-photo-one" alt="First collage photo" hidden>
+                  <span class="photo-placeholder">YOUR FIRST PHOTO GOES HERE</span>
+                </div>
+                <p class="collage-credit">MADE BY CARO</p>
+              </div>
+
+              <div class="collage-page collage-page-two" id="collage-page-two" hidden>
+                <div class="collage-photo-slot">
+                  <img id="collage-photo-two" alt="Second collage photo" hidden>
+                  <span class="photo-placeholder">YOUR SECOND PHOTO GOES HERE</span>
+                </div>
+                <p class="collage-credit">MADE BY RUQAYAH</p>
+              </div>
+
+              <div class="collage-book-controls">
+                <button type="button" id="collage-page-previous" class="text-link" hidden>
+                  PREVIOUS PAGE
+                </button>
+                <button type="button" id="collage-page-next" class="text-link">
+                  TURN THE PAGE
+                </button>
+                <button type="button" id="collage-book-close" class="text-link">
+                  CLOSE JOURNAL
+                </button>
+              </div>
+            </div>
           </div>
 
           <p class="collage-caption">A LITTLE COLLECTION OF PEOPLE YOU LOVE</p>
-          <p class="eyebrow">MADE ESPECIALLY FOR YOU</p>
-          <span class="collage-page-number">04</span>
-          <p class="coming-soon">A LITTLE MORE TO COME</p>
         </div>
-
-        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
@@ -137,11 +167,13 @@
 
           <div class="messages-divider"></div>
 
+          <div class="messages-envelope" aria-hidden="true">
+            <span class="envelope-heart">♡</span>
+          </div>
+
           <p class="messages-label">LETTERS FROM YOUR FAVORITE PEOPLE</p>
           <p class="messages-small">THEIR WORDS ARE WAITING FOR YOU</p>
         </div>
-
-        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
@@ -176,7 +208,11 @@
           <div class="open-letter">
             <p class="letter-kicker">A sealed letter</p>
             <p class="letter-from">From: <span id="letter-author"></span></p>
-            <div id="letter-photo" class="letter-photo"></div>
+
+            <div id="letter-photo" class="letter-photo">
+              <span class="photo-placeholder">YOUR PHOTO GOES HERE</span>
+            </div>
+
             <p id="letter-message" class="letter-message"></p>
           </div>
 
@@ -186,8 +222,6 @@
             <button id="next-letter" class="text-link">NEXT →</button>
           </div>
         </div>
-
-        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
@@ -203,7 +237,17 @@
           <p class="eyebrow">AND BEFORE YOU GO...</p>
           <h2>THIS LITTLE WORLD</h2>
           <p class="final-script">Was made for you.</p>
+
+          <p class="final-message">
+            Every little detail, every word, and every memory was put together
+            to make your day a little more special.
+          </p>
+
           <div class="final-flower" aria-hidden="true">✿</div>
+
+          <h3>HAPPY BIRTHDAY, BISO</h3>
+          <p class="final-wish">May life always be gentle with you.</p>
+          <p class="final-signature">MADE WITH LOVE, ALWAYS ♡</p>
         </div>
       </div>
     </section>
