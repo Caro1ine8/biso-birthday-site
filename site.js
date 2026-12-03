@@ -95,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       image.addEventListener("error", () => {
         image.remove();
+
         const placeholder = document.createElement("span");
         placeholder.className = "photo-placeholder";
         placeholder.textContent = "YOUR PHOTO GOES HERE";
@@ -116,7 +117,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     currentLetter = index;
 
-    if (letterAuthor) letterAuthor.textContent = letter.name || "";
+    if (letterAuthor) {
+      letterAuthor.textContent = letter.name || "";
+    }
 
     if (letterMessage) {
       letterMessage.textContent = letter.message || "";
@@ -159,6 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (content.site) {
         document.querySelectorAll("[data-site]").forEach(element => {
           const key = element.dataset.site;
+
           if (content.site[key] !== undefined) {
             element.textContent = content.site[key];
           }
@@ -167,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       letters = Array.isArray(content.letters) ? content.letters : [];
       renderLetters();
+
     } catch (error) {
       console.error(error);
 
@@ -177,9 +182,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Prepare image and its download link
+  // Prepare collage images and download links
   function prepareCollageImage(image) {
-    if (!image) return;
+    if (!image || image.dataset.prepared === "true") return;
+
+    image.dataset.prepared = "true";
 
     const placeholder = image.parentElement
       ? image.parentElement.querySelector(".photo-placeholder")
@@ -191,37 +198,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function hideDownload() {
       if (!downloadButton) return;
+
       downloadButton.removeAttribute("href");
       setHidden(downloadButton, true);
     }
 
     function showDownload() {
-      if (!downloadButton || !image.src || image.naturalWidth === 0) return;
+      if (!downloadButton || !image.naturalWidth) return;
+
       downloadButton.href = image.src;
       setHidden(downloadButton, false);
     }
 
-    const source = image.getAttribute("src");
-
-    if (source && source.trim()) {
+    image.addEventListener("load", () => {
       image.hidden = false;
+
       if (placeholder) placeholder.hidden = true;
 
-      if (image.complete && image.naturalWidth > 0) {
-        showDownload();
-      } else {
-        hideDownload();
-      }
+      showDownload();
+    });
 
-      image.addEventListener("load", showDownload);
-      image.addEventListener("error", () => {
-        image.hidden = true;
-        if (placeholder) placeholder.hidden = false;
-        hideDownload();
-      });
-    } else {
+    image.addEventListener("error", () => {
       image.hidden = true;
+
       if (placeholder) placeholder.hidden = false;
+
+      hideDownload();
+    });
+
+    if (image.complete && image.naturalWidth > 0) {
+      image.hidden = false;
+
+      if (placeholder) placeholder.hidden = true;
+
+      showDownload();
+    } else if (image.complete && image.naturalWidth === 0) {
+      image.hidden = true;
+
+      if (placeholder) placeholder.hidden = false;
+
+      hideDownload();
+    } else {
+      image.hidden = false;
+
+      if (placeholder) placeholder.hidden = true;
+
       hideDownload();
     }
   }
@@ -235,10 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setHidden(collagePagePrevious, number === 1);
     setHidden(collagePageNext, number === 2);
-
-    if (collagePageNext) {
-      collagePageNext.textContent = "NEXT SPREAD →";
-    }
   }
 
   function openCollageBook() {
@@ -255,15 +272,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     prepareCollageImage(collagePhotoOne);
     prepareCollageImage(collagePhotoTwo);
+
     showSpread(1);
   }
 
   function showNextSpread() {
-    if (currentSpread === 1) showSpread(2);
+    if (currentSpread === 1) {
+      showSpread(2);
+    }
   }
 
   function showPreviousSpread() {
-    if (currentSpread === 2) showSpread(1);
+    if (currentSpread === 2) {
+      showSpread(1);
+    }
   }
 
   function closeCollageBook() {
@@ -322,17 +344,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Back to the letters
-  if (backLetters) backLetters.addEventListener("click", closeLetter);
+  if (backLetters) {
+    backLetters.addEventListener("click", closeLetter);
+  }
 
   if (previousLetter) {
     previousLetter.addEventListener("click", () => {
-      if (currentLetter > 0) openLetter(currentLetter - 1);
+      if (currentLetter > 0) {
+        openLetter(currentLetter - 1);
+      }
     });
   }
 
   if (nextLetter) {
     nextLetter.addEventListener("click", () => {
-      if (currentLetter < letters.length - 1) openLetter(currentLetter + 1);
+      if (currentLetter < letters.length - 1) {
+        openLetter(currentLetter + 1);
+      }
     });
   }
 
