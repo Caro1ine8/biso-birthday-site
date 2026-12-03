@@ -912,8 +912,8 @@ p {
 /* SITE NAVIGATION */
 
 .site-navigation {
-  position: fixed;
-  bottom: 65px;
+  position: absolute;
+  bottom: 76px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1173,7 +1173,7 @@ p {
   }
 
   .site-navigation {
-    bottom: 105px;
+    bottom: 94px;
     gap: 18px;
   }
 
