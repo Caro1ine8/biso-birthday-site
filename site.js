@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const previousPage = document.getElementById("previous-page");
   const nextPage = document.getElementById("next-page");
 
+  // Letters
   const lettersContainer = document.getElementById("letters-container");
   const envelopeArea = document.querySelector(".envelope-area");
   const letterView = document.getElementById("letter-view");
@@ -18,16 +19,37 @@ document.addEventListener("DOMContentLoaded", () => {
   const previousLetter = document.getElementById("previous-letter");
   const nextLetter = document.getElementById("next-letter");
 
+  // Collage journal
+  const collageBookOpen = document.getElementById("collage-book-open");
+  const collageBookPages = document.getElementById("collage-book-pages");
+  const collagePageOne = document.getElementById("collage-page-one");
+  const collagePageTwo = document.getElementById("collage-page-two");
+  const collagePagePrevious = document.getElementById("collage-page-previous");
+  const collagePageNext = document.getElementById("collage-page-next");
+  const collageBookClose = document.getElementById("collage-book-close");
+
+  const collagePhotoOne = document.getElementById("collage-photo-one");
+  const collagePhotoTwo = document.getElementById("collage-photo-two");
+
   let currentPage = 0;
   let letters = [];
   let currentLetter = 0;
 
-  function closeLetter() {
-    if (envelopeArea) envelopeArea.hidden = false;
-    if (letterView) letterView.hidden = true;
+  function setHidden(element, hidden) {
+    if (element) {
+      element.hidden = hidden;
+    }
   }
 
+  function closeLetter() {
+    setHidden(envelopeArea, false);
+    setHidden(letterView, true);
+  }
+
+  // Main page navigation
   function showPage(index) {
+    if (!pages.length) return;
+
     currentPage = Math.max(0, Math.min(index, pages.length - 1));
 
     pages.forEach((page, i) => {
@@ -57,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     closeLetter();
   }
 
+  // Letter navigation
   function updateLetterButtons() {
     if (previousLetter) {
       previousLetter.disabled = currentLetter === 0;
@@ -64,6 +87,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (nextLetter) {
       nextLetter.disabled = currentLetter === letters.length - 1;
+    }
+  }
+
+  function showLetterPhoto(photo, author) {
+    if (!letterPhoto) return;
+
+    letterPhoto.replaceChildren();
+
+    if (photo && photo.trim()) {
+      const image = document.createElement("img");
+
+      image.src = photo;
+      image.alt = "Photo from " + (author || "a friend");
+
+      image.addEventListener("error", () => {
+        image.remove();
+
+        const placeholder = document.createElement("span");
+        placeholder.className = "photo-placeholder";
+        placeholder.textContent = "YOUR PHOTO GOES HERE";
+
+        letterPhoto.appendChild(placeholder);
+      });
+
+      letterPhoto.appendChild(image);
+    } else {
+      const placeholder = document.createElement("span");
+
+      placeholder.className = "photo-placeholder";
+      placeholder.textContent = "YOUR PHOTO GOES HERE";
+
+      letterPhoto.appendChild(placeholder);
     }
   }
 
@@ -82,19 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
       letterMessage.style.whiteSpace = "pre-wrap";
     }
 
-    if (letterPhoto) {
-      letterPhoto.replaceChildren();
+    showLetterPhoto(letter.photo || "", letter.name || "");
 
-      if (letter.photo) {
-        const image = document.createElement("img");
-        image.src = letter.photo;
-        image.alt = "Photo from " + (letter.name || "a friend");
-        letterPhoto.appendChild(image);
-      }
-    }
-
-    if (envelopeArea) envelopeArea.hidden = true;
-    if (letterView) letterView.hidden = false;
+    setHidden(envelopeArea, true);
+    setHidden(letterView, false);
 
     updateLetterButtons();
   }
@@ -119,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Load content from content.json
   async function loadContent() {
     try {
       const response = await fetch("content.json");
@@ -154,6 +201,94 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Collage journal navigation
+  function openCollageBook() {
+    setHidden(collageBookOpen, true);
+    setHidden(collageBookPages, false);
+
+    setHidden(collagePageOne, false);
+    setHidden(collagePageTwo, true);
+
+    setHidden(collagePagePrevious, true);
+    setHidden(collagePageNext, false);
+  }
+
+  function showCollageSecondPage() {
+    setHidden(collagePageOne, true);
+    setHidden(collagePageTwo, false);
+
+    setHidden(collagePagePrevious, false);
+    setHidden(collagePageNext, true);
+  }
+
+  function showCollageFirstPage() {
+    setHidden(collagePageOne, false);
+    setHidden(collagePageTwo, true);
+
+    setHidden(collagePagePrevious, true);
+    setHidden(collagePageNext, false);
+  }
+
+  function closeCollageBook() {
+    setHidden(collageBookPages, true);
+    setHidden(collageBookOpen, false);
+
+    showCollageFirstPage();
+  }
+
+  if (collageBookOpen) {
+    collageBookOpen.addEventListener("click", openCollageBook);
+  }
+
+  if (collagePageNext) {
+    collagePageNext.addEventListener("click", showCollageSecondPage);
+  }
+
+  if (collagePagePrevious) {
+    collagePagePrevious.addEventListener("click", showCollageFirstPage);
+  }
+
+  if (collageBookClose) {
+    collageBookClose.addEventListener("click", closeCollageBook);
+  }
+
+  // Show collage images when an image path has been added in the HTML
+  function prepareCollageImage(image) {
+    if (!image) return;
+
+    const placeholder = image.parentElement
+      ? image.parentElement.querySelector(".photo-placeholder")
+      : null;
+
+    const imageSource = image.getAttribute("src");
+
+    if (imageSource && imageSource.trim()) {
+      image.hidden = false;
+
+      if (placeholder) {
+        placeholder.hidden = true;
+      }
+
+      image.addEventListener("error", () => {
+        image.hidden = true;
+
+        if (placeholder) {
+          placeholder.hidden = false;
+        }
+      });
+    } else {
+      image.hidden = true;
+
+      if (placeholder) {
+        placeholder.hidden = false;
+      }
+    }
+  }
+
+  prepareCollageImage(collagePhotoOne);
+  prepareCollageImage(collagePhotoTwo);
+
+  // Text navigation buttons
   document.querySelectorAll("[data-next]").forEach(button => {
     button.addEventListener("click", event => {
       event.preventDefault();
@@ -161,6 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Main navigation arrows
   if (previousPage) {
     previousPage.addEventListener("click", () => {
       showPage(currentPage - 1);
@@ -173,6 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Back to the letters
   if (backLetters) {
     backLetters.addEventListener("click", closeLetter);
   }
@@ -193,34 +330,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Swipe between pages on mobile
-  let touchStartX = 0;
-  let touchStartY = 0;
-
-  document.addEventListener("touchstart", event => {
-    touchStartX = event.changedTouches[0].screenX;
-    touchStartY = event.changedTouches[0].screenY;
-  }, { passive: true });
-
-  document.addEventListener("touchend", event => {
-    const touchEndX = event.changedTouches[0].screenX;
-    const touchEndY = event.changedTouches[0].screenY;
-
-    const differenceX = touchEndX - touchStartX;
-    const differenceY = touchEndY - touchStartY;
-
-    if (Math.abs(differenceX) < 70) return;
-    if (Math.abs(differenceX) < Math.abs(differenceY)) return;
-
-    if (letterView && !letterView.hidden) return;
-
-    if (differenceX < 0) {
-      showPage(currentPage + 1);
-    } else {
-      showPage(currentPage - 1);
-    }
-  }, { passive: true });
-
+  // Start on the cover
+  closeCollageBook();
   showPage(0);
   loadContent();
 });
