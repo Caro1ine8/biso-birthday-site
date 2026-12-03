@@ -913,41 +913,44 @@ p {
 
 .site-navigation {
   position: fixed;
-  bottom: 34px;
+  bottom: 65px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 17px;
-  padding: 7px 16px;
-  min-width: 150px;
+  gap: 22px;
+  padding: 0;
+  min-width: 0;
   color: var(--burgundy);
-  background: var(--ivory);
-  border: 1px solid rgba(77, 14, 18, 0.55);
-  border-radius: 30px;
-  box-shadow: 0 4px 14px rgba(35, 24, 21, 0.2);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   z-index: 20;
 }
 
 .site-navigation button {
-  border: 1px solid var(--burgundy);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  border: none;
+  border-radius: 0;
+  width: 34px;
+  height: 34px;
   background: transparent;
   color: var(--burgundy);
-  font-size: 14px;
+  font-size: 25px;
+  font-weight: 400;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: background 0.25s ease, color 0.25s ease;
+  box-shadow: none;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .site-navigation button:hover:not(:disabled) {
-  background: var(--burgundy);
-  color: var(--ivory);
+  background: transparent;
+  color: var(--cocoa);
+  transform: scale(1.12);
 }
 
 .site-navigation button:disabled {
@@ -1170,10 +1173,14 @@ p {
   }
 
   .site-navigation {
-    bottom: 90px;
-    gap: 13px;
-    padding: 6px 13px;
-    min-width: 145px;
+    bottom: 105px;
+    gap: 18px;
+  }
+
+  .site-navigation button {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
   }
 }
 
