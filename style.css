@@ -913,7 +913,7 @@ p {
 
 .site-navigation {
   position: fixed;
-  bottom: 17px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1170,7 +1170,7 @@ p {
   }
 
   .site-navigation {
-    bottom: 13px;
+    bottom: 90px;
     gap: 13px;
     padding: 6px 13px;
     min-width: 145px;
