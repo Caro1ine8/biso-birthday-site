@@ -5,107 +5,221 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4D0E12">
-  <title>Happy Birthday, Biso ♡</title>
+  <title>A Little World for Biso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <main id="birthday-site">
-    <section class="page active" id="page-1">
-      <div class="cover-frame">
-        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-        <p class="cover-date">DECEMBER · A SPECIAL DAY</p>
-        <h1>Happy Birthday,<br><em>Biso</em></h1>
-        <p class="cover-subtitle">A little world made with love, just for you.</p>
-        <button class="primary-button" data-next>OPEN YOUR GIFT <span>↗</span></button>
-        <span class="cover-decoration">𓍯</span>
-      </div>
-    </section>
+  <main class="website">
 
-    <section class="page" id="page-2">
-      <div class="page-content celebration">
-        <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
-        <h2>Make a wish,<br><em>birthday girl.</em></h2>
-        <div class="cake">🎂</div>
-        <p class="body-copy">May this new chapter bring you endless reasons to smile and memories worth keeping.</p>
-        <button class="primary-button" data-next>CONTINUE <span>↗</span></button>
-      </div>
-    </section>
+    <!-- SLIDE 01: COVER -->
+    <section class="page cover active" id="cover">
+      <div class="page-frame">
+        <header class="topline">
+          <span>MADE WITH LOVE</span>
+          <span>01 / THE BEGINNING</span>
+        </header>
 
-    <section class="page" id="page-3">
-      <div class="page-content journal">
-        <p class="eyebrow">A PAGE FROM OUR JOURNAL</p>
-        <h2>Little moments,<br><em>lasting memories.</em></h2>
-        <div class="journal-card">
-          <span class="journal-mark">𓂃 𓍯</span>
-          <p>Some people make ordinary days feel a little more special. This is a small collection of moments, words, and memories dedicated to you.</p>
-          <span class="journal-signature">with love, always ♡</span>
+        <div class="cover-content">
+          <p class="eyebrow">DECEMBER'S GIRL</p>
+          <h1>MADE ESPECIALLY<br><em>FOR YOU.</em></h1>
+          <p class="subtitle">To our December darling</p>
+
+          <div class="cover-image">
+            <img
+              src="https://images.openai.com/static-rsc-4/JDbb5sfxzdK2b_vGxwCe43ahH92wkABm2NHMcfy3hu9DhglSHoqytPKCaX1bIzOZPQNppZszhWkfBklIohvFXOH4uVDu9akZJZ27jAciBTn5v8ysAfD-OtLxwVZJBqCOQj405KHOGhxfjJu8yFrs9F9jQOTvSHa80f-yc5hO276SIl0GGMhLrPRx6AWWGV6o?purpose=fullsize"
+              alt="Birthday cover"
+            >
+          </div>
+
+          <p class="cover-note">Something special is waiting for you</p>
+          <button class="text-link" data-next>YOUR LITTLE SURPRISE BEGINS HERE ↗</button>
         </div>
-        <button class="primary-button" data-next>TURN THE PAGE <span>↗</span></button>
       </div>
     </section>
 
-    <section class="page" id="page-4">
-      <div class="page-content collage-page">
-        <p class="eyebrow">A LITTLE SOMETHING YOU LOVE</p>
-        <h2>Your favorite<br><em>little universe.</em></h2>
-        <div class="collage-placeholder">
-          <span>WOOZI</span>
-          <span class="collage-heart">♡</span>
-          <span>SEONGHWA</span>
-          <p>OUR FAVORITES, FOREVER</p>
+    <!-- SLIDE 02: CELEBRATION -->
+    <section class="page celebration" id="celebration">
+      <div class="page-frame">
+        <header class="topline">
+          <span>A DAY JUST FOR YOU</span>
+          <span>02 / THE CELEBRATION</span>
+        </header>
+
+        <div class="celebration-content">
+          <p class="eyebrow">LET THE CELEBRATION BEGIN</p>
+          <h2>Today belongs to you</h2>
+
+          <figure class="cake-image">
+            <img
+              src="https://images.openai.com/static-rsc-4/geoD-8pXeHQTTH89UFHN1vAYDlVQ5V6qp3DivxY3D-TDnicM49Xeit1IYb9QCij7dhesg5POUC1PJxByrpxzvcDuhfDpG9NlU5jHJ_MXOYYu9D9w5Gan8Gt0Pr_cFaS9LINOQO4oN5WVmklRTh9o5UyParVZ8Nhmq8ttMHcwLMwC66i3OOVCkLuGNSKV9MfP?purpose=fullsize"
+              alt="Blush Bows Vintage Cake"
+            >
+            <figcaption>Blush Bows Vintage Cake – Copper and Cocoa</figcaption>
+          </figure>
+
+          <p class="celebration-wish">Wishing you the loveliest birthday</p>
+          <p class="eyebrow">LET'S CELEBRATE</p>
         </div>
-        <button class="primary-button" data-next>CONTINUE <span>↗</span></button>
+
+        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
-    <section class="page" id="page-5">
-      <div class="page-content messages-intro">
-        <p class="eyebrow">WORDS FROM YOUR PEOPLE</p>
-        <h2>Eight little notes,<br><em>one big love.</em></h2>
-        <p class="body-copy">A few words from the people who are lucky to have you in their lives.</p>
-        <button class="primary-button" data-next>READ YOUR LETTERS <span>↗</span></button>
+    <!-- SLIDE 03: THE LITTLE JOURNAL -->
+    <section class="page journal" id="journal">
+      <div class="page-frame">
+        <header class="topline">
+          <span>03 / SOMETHING SPECIAL</span>
+          <span>THE LITTLE JOURNAL</span>
+        </header>
+
+        <div class="journal-content">
+          <p class="journal-number">NO. 003</p>
+          <h2>YOUR FAVORITE<br><em>LITTLE CORNER</em></h2>
+
+          <div class="journal-feature">
+            <p class="journal-feature-top">SOMETHING WORTH THE TURN</p>
+            <p class="journal-feature-main">A LITTLE SURPRISE<br>IS WAITING</p>
+          </div>
+
+          <button class="text-link" data-next>TURN THE PAGE ↗</button>
+        </div>
       </div>
     </section>
 
-    <section class="page" id="page-6">
-      <div class="page-content letters-page">
-        <p class="eyebrow">A COLLECTION OF LETTERS</p>
-        <h2>Made for <em>you.</em></h2>
-        <div id="letters-container"></div>
-        <div id="letter-view" hidden>
-          <button id="back-to-letters" class="text-button">← BACK TO LETTERS</button>
-          <p id="letter-author" class="eyebrow"></p>
-          <div id="letter-photo"></div>
-          <div id="letter-message" class="letter-paper"></div>
-          <div class="letter-navigation">
-            <button id="previous-letter" class="text-button">← PREVIOUS</button>
-            <button id="next-letter" class="text-button">NEXT →</button>
+    <!-- SLIDE 04: COLLAGE - TEXT IS A DRAFT -->
+    <section class="page collage" id="collage">
+      <div class="page-frame">
+        <header class="topline">
+          <span>THE LITTLE JOURNAL</span>
+          <span>04 / THE FAVORITES</span>
+        </header>
+
+        <div class="collage-content">
+          <p class="eyebrow">A LITTLE SPACE FOR YOUR FAVORITES</p>
+          <h2>TWO OF YOUR FAVORITE WORLDS</h2>
+          <p class="collage-subtitle">YOUR WOOZI &amp; SEONGHWA COLLAGE</p>
+
+          <div class="collage-photo">
+            <span>HORIZONTAL PHOTO GOES HERE</span>
+            <!-- Add your horizontal collage image here later -->
+          </div>
+
+          <p class="collage-caption">A LITTLE COLLECTION OF PEOPLE YOU LOVE</p>
+          <p class="eyebrow">MADE ESPECIALLY FOR YOU</p>
+          <span class="collage-page-number">04</span>
+          <p class="coming-soon">A LITTLE MORE TO COME</p>
+        </div>
+
+        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: BIRTHDAY MESSAGES -->
+    <section class="page messages-intro" id="messages">
+      <div class="page-frame">
+        <header class="topline">
+          <span>05 / THE BIRTHDAY MESSAGES</span>
+          <span>MADE WITH LOVE</span>
+        </header>
+
+        <div class="messages-content">
+          <p class="eyebrow">EVERY WORD HOLDS A LITTLE LOVE</p>
+          <h2>A PAGE FULL OF<br><em>HEARTFELT WISHES</em></h2>
+
+          <p class="messages-description">
+            A few heartfelt messages from the people lucky to know you
+          </p>
+
+          <div class="messages-divider"></div>
+
+          <p class="messages-label">LETTERS FROM YOUR FAVORITE PEOPLE</p>
+          <p class="messages-small">THEIR WORDS ARE WAITING FOR YOU</p>
+        </div>
+
+        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: LETTER ENVELOPES -->
+    <section class="page letters-page" id="letters">
+      <div class="page-frame">
+        <header class="topline">
+          <span>MADE WITH LOVE</span>
+          <span>06 / THE LETTERS</span>
+        </header>
+
+        <div class="letters-heading">
+          <p class="eyebrow">A LITTLE SOMETHING TO KEEP</p>
+          <h2>LETTERS, JUST FOR YOU</h2>
+          <p>Every envelope holds a message written with love</p>
+        </div>
+
+        <div class="envelope-area">
+          <p class="eyebrow">SEALED WITH LOVE</p>
+          <div id="letters-container" class="envelopes">
+            <!-- Envelopes are added from content.json -->
+          </div>
+          <p class="envelope-instruction">OPEN YOUR LETTERS</p>
+          <p class="envelope-small">A LITTLE MESSAGE IS WAITING INSIDE</p>
+        </div>
+
+        <div id="letter-view" class="letter-view" hidden>
+          <p class="eyebrow">MADE WITH LOVE</p>
+          <p class="letter-section">06 / THE LETTERS</p>
+          <h2>LETTERS, JUST FOR YOU</h2>
+
+          <div class="open-letter">
+            <p class="letter-kicker">A sealed letter</p>
+            <p class="letter-from">From: <span id="letter-author"></span></p>
+            <div id="letter-photo" class="letter-photo"></div>
+            <p id="letter-message" class="letter-message"></p>
+          </div>
+
+          <div class="letter-controls">
+            <button id="back-to-letters" class="text-link">BACK TO ENVELOPES</button>
+            <button id="previous-letter" class="text-link">← PREVIOUS</button>
+            <button id="next-letter" class="text-link">NEXT →</button>
           </div>
         </div>
-        <button class="primary-button" data-next>ONE LAST THING <span>↗</span></button>
+
+        <button class="page-arrow next" data-next aria-label="Next page">↗</button>
       </div>
     </section>
 
-    <section class="page" id="page-7">
-      <div class="page-content final-page">
-        <p class="eyebrow">AND FINALLY...</p>
-        <h2>To more life,<br><em>more laughter,</em><br>and more memories.</h2>
-        <p class="body-copy">Happy birthday, Biso. I hope this year is as lovely as the heart you carry. You deserve all the beautiful things waiting for you.</p>
-        <span class="final-decoration">𓍯 ♡ 𓂃</span>
-        <p class="final-signature">MADE WITH LOVE</p>
+    <!-- SLIDE 07: FINAL PAGE -->
+    <section class="page final-page" id="final">
+      <div class="page-frame">
+        <header class="topline">
+          <span>MADE WITH LOVE</span>
+          <span>07 / THE FINAL PAGE</span>
+        </header>
+
+        <div class="final-content">
+          <p class="eyebrow">AND BEFORE YOU GO...</p>
+          <h2>THIS LITTLE WORLD</h2>
+          <p class="final-script">Was made for you.</p>
+          <div class="final-flower" aria-hidden="true">✿</div>
+        </div>
       </div>
     </section>
+
+    <!-- SITE NAVIGATION -->
+    <nav class="site-navigation" aria-label="Page navigation">
+      <button id="previous-page" aria-label="Previous page">←</button>
+      <span id="page-counter">01 / 07</span>
+      <button id="next-page" aria-label="Next page">→</button>
+    </nav>
+
+    <div class="progress-track">
+      <div id="progress-bar"></div>
+    </div>
+
   </main>
-
-  <footer class="site-footer">
-    <span id="page-counter">01 / 07</span>
-    <div class="page-progress"><span id="progress-bar"></span></div>
-    <button id="previous-page" class="text-button">← BACK</button>
-    <button id="next-page" class="text-button">NEXT →</button>
-  </footer>
 
   <script src="site.js"></script>
 </body>
